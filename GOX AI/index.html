@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife - Your Personal Fitness Journey</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-dumbbell"></i>
+                <span>FitLife</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#workouts" class="nav-link">Workouts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#bmi-calculator" class="nav-link">BMI Calculator</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#tips" class="nav-link">Tips</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#progress" class="nav-link">Progress</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Start Your Fitness Journey Today</h1>
+            <p>Transform your life with our comprehensive fitness guide, workout plans, and health tips designed for beginners.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('workouts')">Get Started</button>
+                <button class="btn btn-secondary" onclick="scrollToSection('bmi-calculator')">Calculate BMI</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-running"></i>
+        </div>
+    </section>
+
+    <!-- Workouts Section -->
+    <section id="workouts" class="workouts">
+        <div class="container">
+            <h2>Popular Workouts</h2>
+            <div class="workout-grid">
+                <div class="workout-card">
+                    <div class="workout-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Cardio</h3>
+                    <p>Improve your cardiovascular health with these beginner-friendly cardio exercises.</p>
+                    <button class="btn btn-outline" onclick="showWorkoutDetails('cardio')">View Details</button>
+                </div>
+                <div class="workout-card">
+                    <div class="workout-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Strength Training</h3>
+                    <p>Build muscle and strength with basic strength training exercises.</p>
+                    <button class="btn btn-outline" onclick="showWorkoutDetails('strength')">View Details</button>
+                </div>
+                <div class="workout-card">
+                    <div class="workout-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Yoga & Stretching</h3>
+                    <p>Improve flexibility and reduce stress with yoga and stretching routines.</p>
+                    <button class="btn btn-outline" onclick="showWorkoutDetails('yoga')">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BMI Calculator Section -->
+    <section id="bmi-calculator" class="bmi-calculator">
+        <div class="container">
+            <h2>BMI Calculator</h2>
+            <div class="calculator-container">
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="height">Height (cm):</label>
+                        <input type="number" id="height" placeholder="Enter your height">
+                    </div>
+                    <div class="form-group">
+                        <label for="weight">Weight (kg):</label>
+                        <input type="number" id="weight" placeholder="Enter your weight">
+                    </div>
+                    <button class="btn btn-primary" onclick="calculateBMI()">Calculate BMI</button>
+                </div>
+                <div class="bmi-result" id="bmi-result">
+                    <div class="bmi-value" id="bmi-value">--</div>
+                    <div class="bmi-category" id="bmi-category">Enter your details</div>
+                    <div class="bmi-description" id="bmi-description">Calculate your BMI to get started</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section id="tips" class="tips">
+        <div class="container">
+            <h2>Fitness Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <i class="fas fa-tint"></i>
+                    <h3>Stay Hydrated</h3>
+                    <p>Drink at least 8 glasses of water daily to maintain proper hydration during workouts.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-apple-alt"></i>
+                    <h3>Eat Balanced Meals</h3>
+                    <p>Include proteins, carbohydrates, and healthy fats in your daily diet for optimal nutrition.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-bed"></i>
+                    <h3>Get Enough Sleep</h3>
+                    <p>Aim for 7-9 hours of quality sleep to help your body recover and build muscle.</p>
+                </div>
+                <div class="tip-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Track Your Progress</h3>
+                    <p>Keep a fitness journal to monitor your improvements and stay motivated.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Tracker Section -->
+    <section id="progress" class="progress">
+        <div class="container">
+            <h2>Track Your Progress</h2>
+            <div class="progress-container">
+                <div class="progress-form">
+                    <h3>Add Workout</h3>
+                    <div class="form-group">
+                        <label for="workout-type">Workout Type:</label>
+                        <select id="workout-type">
+                            <option value="cardio">Cardio</option>
+                            <option value="strength">Strength Training</option>
+                            <option value="yoga">Yoga</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="duration">Duration (minutes):</label>
+                        <input type="number" id="duration" placeholder="Enter duration">
+                    </div>
+                    <div class="form-group">
+                        <label for="calories">Calories Burned:</label>
+                        <input type="number" id="calories" placeholder="Enter calories">
+                    </div>
+                    <button class="btn btn-primary" onclick="addWorkout()">Add Workout</button>
+                </div>
+                <div class="progress-stats">
+                    <h3>Your Stats</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Workouts:</span>
+                        <span class="stat-value" id="total-workouts">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Duration:</span>
+                        <span class="stat-value" id="total-duration">0 min</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Calories:</span>
+                        <span class="stat-value" id="total-calories">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="workout-history" id="workout-history">
+                <h3>Recent Workouts</h3>
+                <div class="history-list" id="history-list">
+                    <p class="no-workouts">No workouts recorded yet. Start your fitness journey!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FitLife</h3>
+                    <p>Your personal fitness companion for a healthier lifestyle.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#workouts">Workouts</a></li>
+                        <li><a href="#bmi-calculator">BMI Calculator</a></li>
+                        <li><a href="#tips">Tips</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: info@fitlife.com</p>
+                    <p>Phone: (555) 123-4567</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FitLife. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Workout Details Modal -->
+    <div id="workout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
