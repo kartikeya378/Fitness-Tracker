@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Comprehensive fitness tracker with BMI calculator, workout tracking, meal planning, and more">
+    <title>Fitness Tracker - Your Complete Fitness Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" onerror="console.log('Chart.js failed to load')"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <h1>💪 Fitness Tracker</h1>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#bmi" class="nav-link">BMI</a></li>
+                <li><a href="#workout" class="nav-link">Workout</a></li>
+                <li><a href="#meal" class="nav-link">Meals</a></li>
+                <li><a href="#timer" class="nav-link">Timer</a></li>
+                <li><a href="#water" class="nav-link">Water</a></li>
+                <li><a href="#progress" class="nav-link">Progress</a></li>
+                <li><a href="#tips" class="nav-link">Exercise Tips</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Transform Your Fitness Journey</h2>
+            <p>Track your progress, plan your meals, and achieve your fitness goals</p>
+        </div>
+    </section>
+
+    <!-- BMI Calculator -->
+    <section id="bmi" class="section">
+        <div class="container">
+            <h2 class="section-title">BMI Calculator</h2>
+            <div class="card">
+                <div class="form-group">
+                    <label for="weight">Weight (kg)</label>
+                    <input type="number" id="weight" placeholder="Enter weight" min="1" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label for="height">Height (cm)</label>
+                    <input type="number" id="height" placeholder="Enter height" min="1" step="0.1">
+                </div>
+                <button class="btn btn-primary" onclick="calculateBMI()">Calculate BMI</button>
+                <div id="bmiResult" class="result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workout Tracker -->
+    <section id="workout" class="section">
+        <div class="container">
+            <h2 class="section-title">Workout Tracker</h2>
+            <div class="card">
+                <div class="form-group">
+                    <label for="workoutName">Exercise Name</label>
+                    <input type="text" id="workoutName" placeholder="e.g., Push-ups">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sets">Sets</label>
+                        <input type="number" id="sets" placeholder="Sets" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="reps">Reps</label>
+                        <input type="number" id="reps" placeholder="Reps" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="workoutDate">Date</label>
+                        <input type="date" id="workoutDate">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="addWorkout()">Add Workout</button>
+                <div id="workoutList" class="list-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meal Planner -->
+    <section id="meal" class="section">
+        <div class="container">
+            <h2 class="section-title">Meal Planner & Calorie Tracker</h2>
+            <div class="card">
+                <div class="form-group">
+                    <label for="mealName">Meal Name</label>
+                    <input type="text" id="mealName" placeholder="e.g., Grilled Chicken">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="calories">Calories</label>
+                        <input type="number" id="calories" placeholder="Calories" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="mealType">Meal Type</label>
+                        <select id="mealType">
+                            <option value="breakfast">Breakfast</option>
+                            <option value="lunch">Lunch</option>
+                            <option value="dinner">Dinner</option>
+                            <option value="snack">Snack</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mealDate">Date</label>
+                        <input type="date" id="mealDate">
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="addMeal()">Add Meal</button>
+                <div class="calorie-summary">
+                    <h3>Today's Calories: <span id="totalCalories">0</span></h3>
+                    <div class="progress-bar">
+                        <div id="calorieProgress" class="progress-fill"></div>
+                    </div>
+                    <p class="small">Daily Goal: 2000 kcal</p>
+                </div>
+                <div id="mealList" class="list-container"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workout Timer -->
+    <section id="timer" class="section">
+        <div class="container">
+            <h2 class="section-title">Workout Timer</h2>
+            <div class="card timer-card">
+                <div class="timer-display" id="timerDisplay">00:00</div>
+                <div class="timer-label" id="timerLabel">Ready to start</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="workTime">Work (seconds)</label>
+                        <input type="number" id="workTime" value="30" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="restTime">Rest (seconds)</label>
+                        <input type="number" id="restTime" value="10" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="rounds">Rounds</label>
+                        <input type="number" id="rounds" value="5" min="1">
+                    </div>
+                </div>
+                <div class="timer-controls">
+                    <button class="btn btn-primary" onclick="startTimer()">Start</button>
+                    <button class="btn btn-secondary" onclick="pauseTimer()">Pause</button>
+                    <button class="btn btn-secondary" onclick="resetTimer()">Reset</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Water Intake Tracker -->
+    <section id="water" class="section">
+        <div class="container">
+            <h2 class="section-title">Water Intake Tracker</h2>
+            <div class="card">
+                <div class="water-display">
+                    <div class="water-icon">💧</div>
+                    <h3><span id="waterIntake">0</span> / 8 glasses</h3>
+                    <div class="progress-bar">
+                        <div id="waterProgress" class="progress-fill water-fill"></div>
+                    </div>
+                </div>
+                <div class="water-controls">
+                    <button class="btn btn-primary" onclick="addWater()">Add Glass (250ml)</button>
+                    <button class="btn btn-secondary" onclick="resetWater()">Reset</button>
+                </div>
+                <p class="small">Daily Goal: 2000ml (8 glasses)</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Charts -->
+    <section id="progress" class="section">
+        <div class="container">
+            <h2 class="section-title">Progress Charts</h2>
+            <div class="card">
+                <div class="chart-controls">
+                    <button class="btn btn-secondary" onclick="updateCharts()">Refresh Charts</button>
+                    <button class="btn btn-primary" onclick="shareAchievement()">Share Progress 🎉</button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="workoutChart"></canvas>
+                    <div id="workoutChartFallback" style="display: none;"></div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="calorieChart"></canvas>
+                    <div id="calorieChartFallback" style="display: none;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Exercise Form Tips -->
+    <section id="tips" class="section">
+        <div class="container">
+            <h2 class="section-title">Exercise Form Tips</h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-image">🏋️</div>
+                    <h3>Push-ups</h3>
+                    <ul class="tip-list">
+                        <li>Keep your body in a straight line</li>
+                        <li>Lower your chest close to the ground</li>
+                        <li>Keep elbows at 45-degree angle</li>
+                        <li>Engage your core throughout</li>
+                    </ul>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-image">🦵</div>
+                    <h3>Squats</h3>
+                    <ul class="tip-list">
+                        <li>Feet shoulder-width apart</li>
+                        <li>Keep chest up and back straight</li>
+                        <li>Lower until thighs parallel to ground</li>
+                        <li>Push through heels to stand</li>
+                    </ul>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-image">🏃</div>
+                    <h3>Lunges</h3>
+                    <ul class="tip-list">
+                        <li>Step forward with one leg</li>
+                        <li>Lower hips until both knees at 90°</li>
+                        <li>Keep front knee behind toes</li>
+                        <li>Push back to starting position</li>
+                    </ul>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-image">🧘</div>
+                    <h3>Plank</h3>
+                    <ul class="tip-list">
+                        <li>Forearms and toes on the ground</li>
+                        <li>Body forms a straight line</li>
+                        <li>Don't let hips sag or rise</li>
+                        <li>Engage core and breathe steadily</li>
+                    </ul>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-image">💪</div>
+                    <h3>Bicep Curls</h3>
+                    <ul class="tip-list">
+                        <li>Keep elbows close to your body</li>
+                        <li>Don't swing weights</li>
+                        <li>Control the movement up and down</li>
+                        <li>Full range of motion</li>
+                    </ul>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-image">🎯</div>
+                    <h3>Burpees</h3>
+                    <ul class="tip-list">
+                        <li>Start in standing position</li>
+                        <li>Drop to plank, do a push-up</li>
+                        <li>Jump feet forward to hands</li>
+                        <li>Jump up with arms overhead</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reminders Section -->
+    <section id="reminders" class="section">
+        <div class="container">
+            <h2 class="section-title">Workout Reminders</h2>
+            <div class="card">
+                <p>Enable notifications to get reminded about your workouts!</p>
+                <button class="btn btn-primary" onclick="requestNotificationPermission()">Enable Reminders</button>
+                <div class="form-group" id="reminderSettings" style="display: none;">
+                    <label for="reminderTime">Reminder Time</label>
+                    <input type="time" id="reminderTime" value="08:00">
+                    <button class="btn btn-secondary" onclick="setReminder()">Set Daily Reminder</button>
+                </div>
+                <div id="reminderStatus" class="result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Fitness Tracker. Stay healthy, stay strong! 💪</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
